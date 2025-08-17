@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA SUP RÍO DE LA PLATA - Circuito de Paddlesurf</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #2a4365;
+            --secondary: #38b2ac;
+            --accent: #f6ad55;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7d5bdb40-6ddf-4ebe-8691-0816af24fd89.png') center/cover no-repeat;
+        }
+
+        .title-font {
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .wave-divider {
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .category-card {
+            transition: all 0.3s ease;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navbar -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/16d58c58-271c-4c2c-9288-7ceeb5dbfcda.png" alt="Logo COPA SUP RÍO DE LA PLATA en letras blancas sobre fondo azul marino" class="h-12">
+                    <span class="ml-3 text-2xl title-font text-blue-900">RÍO DE LA PLATA</span>
+                </div>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-700 hover:text-blue-600">Sobre la Copa</a>
+                    <a href="#calendar" class="text-gray-700 hover:text-blue-600">Calendario</a>
+                    <a href="#categories" class="text-gray-700 hover:text-blue-600">Categorías</a>
+                    <a href="#profile" class="text-gray-700 hover:text-blue-600">Perfil</a>
+                    <a href="#register" class="text-gray-700 hover:text-blue-600">Registro</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden">
+                <div class="pt-4 pb-2 space-y-2">
+                    <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Sobre la Copa</a>
+                    <a href="#calendar" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Calendario</a>
+                    <a href="#categories" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Categorías</a>
+                    <a href="#profile" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Perfil</a>
+                    <a href="#register" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Registro</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero text-white h-screen flex items-center justify-center relative">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="title-font text-5xl md:text-7xl mb-6">
+                COPA SUP <span class="text-yellow-400">RÍO DE LA PLATA</span>
+            </h1>
+            <h2 class="text-xl md:text-2xl mb-8">El circuito de paddlesurf más emocionante del país</h2>
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4">
+                <a href="#register" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                    Regístrate ahora
+                </a>
+                <a href="#calendar" class="bg-transparent hover:bg-blue-800 text-white font-bold py-3 px-8 border-2 border-white rounded-full text-lg transition duration-300">
+                    Próximas carreras
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill: #f8fafc; width: 100%; height: 60px;">
+                <path d="M0,0V46c0,21.5,26.8,41.5,54.6,41.3C120,87,120,70,180,70s60,17,120,17,60-17,120-17,60,17,120,17,60-17,120-17,60,17,120,17,60-17,120-17,60,17,120,17,60-17,120-17,60,17,120,17,60-17,120-17,60,17,120,17,60-17,120-17,60,17,120,17,60-17,120-17S1080,0,1200,0V120H0Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="title-font text-4xl md:text-5xl text-blue-900 mb-4">SOBRE LA COPA</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+            </div>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9a63e87c-f6c0-475f-9590-3d46accee8ff.png" alt="Grupo de deportistas competiendo en paddlesurf en aguas abiertas con el atardecer de fondo" class="rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="title-font text-3xl text-blue-900 mb-6">Misión</h3>
+                        <p class="text-gray-700 mb-6">
+                            Promover el deporte del Stand Up Paddle (SUP) en la región, brindando un espacio competitivo pero inclusivo para atletas de todos los niveles, desde principiantes hasta profesionales. Nuestro objetivo es fomentar la práctica saludable de este deporte mientras disfrutamos del hermoso entorno del Río de la Plata.
+                        </p>
+                        <h3 class="title-font text-3xl text-blue-900 mb-6">Objetivos</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span class="text-gray-700">Organizar un circuito de competencias profesionales con estándares internacionales.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span class="text-gray-700">Incentivar la participación de nuevos deportistas en el ambiente competitivo.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span class="text-gray-700">Promover la vida saludable y el contacto con la naturaleza.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span class="text-gray-700">Convertirnos en referentes del SUP en Sudamérica.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown to Next Race -->
+    <section class="py-12 bg-blue-900 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="title-font text-3xl mb-6">PRÓXIMA CARRERA</h3>
+            <h2 class="title-font text-4xl md:text-5xl mb-8">Gran Premio de Buenos Aires</h2>
+            <div class="flex justify-center space-x-4 md:space-x-8 mb-8" id="countdown">
+                <div class="text-center">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="text-sm">DÍAS</div>
+                </div>
+                <div class="text-center">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="text-sm">HORAS</div>
+                </div>
+                <div class="text-center">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="text-sm">MINUTOS</div>
+                </div>
+                <div class="text-center">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="text-sm">SEGUNDOS</div>
+                </div>
+            </div>
+            <a href="#" class="inline-block bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                INSCRÍBETE AHORA
+            </a>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section id="calendar" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="title-font text-4xl md:text-5xl text-blue-900 mb-4">CALENDARIO 2023-2024</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                        <thead class="bg-blue-900 text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left">FECHA</th>
+                                <th class="py-3 px-4 text-left">EVENTO</th>
+                                <th class="py-3 px-4 text-left">LOCACIÓN</th>
+                                <th class="py-3 px-4 text-left">DISTANCIA</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700 divide-y divide-gray-200">
+                            <tr class="hover:bg-blue-50 transition">
+                                <td class="py-4 px-4">15 Oct 2023</td>
+                                <td class="py-4 px-4 font-medium">Gran Premio de Buenos Aires</td>
+                                <td class="py-4 px-4">Puerto Madero, CABA</td>
+                                <td class="py-4 px-4">5km / 10km</td>
+                            </tr>
+                            <tr class="hover:bg-blue-50 transition">
+                                <td class="py-4 px-4">12 Nov 2023</td>
+                                <td class="py-4 px-4 font-medium">Desafío Delta</td>
+                                <td class="py-4 px-4">Tigre, Buenos Aires</td>
+                                <td class="py-4 px-4">8km</td>
+                            </tr>
+                            <tr class="hover:bg-blue-50 transition">
+                                <td class="py-4 px-4">10 Dic 2023</td>
+                                <td class="py-4 px-4 font-medium">Maratón Costera</td>
+                                <td class="py-4 px-4">San Isidro, Buenos Aires</td>
+                                <td class="py-4 px-4">12km</td>
+                            </tr>
+                            <tr class="hover:bg-blue-50 transition">
+                                <td class="py-4 px-4">14 Ene 2024</td>
+                                <td class="py-4 px-4 font-medium">Copa Verano</td>
+                                <td class="py-4 px-4">Mar del Plata</td>
+                                <td class="py-4 px-4">5km / 15km</td>
+                            </tr>
+                            <tr class="hover:bg-blue-50 transition">
+                                <td class="py-4 px-4">25 Feb 2024</td>
+                                <td class="py-4 px-4 font-medium">Final del Circuito</td>
+                                <td class="py-4 px-4">Colonia, Uruguay</td>
+                                <td class="py-4 px-4">10km / 21km</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="title-font text-4xl md:text-5xl text-blue-900 mb-4">CATEGORÍAS</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+            </div>
+            
+            <div class="flex mb-10 justify-center border-b border-gray-200">
+                <button class="tab-button px-6 py-3 font-medium text-gray-700 tab-active" data-tab="race">Race</button>
+                <button class="tab-button px-6 py-3 font-medium text-gray-700" data-tab="allaround">Allaround</button>
+                <button class="tab-button px-6 py-3 font-medium text-gray-700" data-tab="participativa">Participativa</button>
+            </div>
+            
+            <!-- Race Tab Content -->
+            <div class="tab-content" id="race-tab">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-blue-900 text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left">Posición</th>
+                                <th class="py-3 px-4 text-left">Competidor</th>
+                                <th class="py-3 px-4 text-left">Puntos</th>
+                                <th class="py-3 px-4 text-left">Última Carrera</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="py-4 px-4">1</td>
+                                <td class="py-4 px-4 font-medium">Martín Pérez</td>
+                                <td class="py-4 px-4">580</td>
+                                <td class="py-4 px-4">1° (120 pts)</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-4">2</td>
+                                <td class="py-4 px-4 font-medium">Lucía Fernández</td>
+                                <td class="py-4 px-4">545</td>
+                                <td class="py-4 px-4">2° (100 pts)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4">3</td>
+                                <td class="py-4 px-4 font-medium">Carlos Sosa</td>
+                                <td class="py-4 px-4">490</td>
+                                <td class="py-4 px-4">3° (90 pts)</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-4">4</td>
+                                <td class="py-4 px-4 font-medium">Ana Rodríguez</td>
+                                <td class="py-4 px-4">420</td>
+                                <td class="py-4 px-4">5° (70 pts)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4">5</td>
+                                <td class="py-4 px-4 font-medium">Juan Gómez</td>
+                                <td class="py-4 px-4">380</td>
+                                <td class="py-4 px-4">4° (80 pts)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Allaround Tab Content (Hidden by default) -->
+            <div class="tab-content hidden" id="allaround-tab">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-blue-900 text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left">Posición</th>
+                                <th class="py-3 px-4 text-left">Competidor</th>
+                                <th class="py-3 px-4 text-left">Puntos</th>
+                                <th class="py-3 px-4 text-left">Última Carrera</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="py-4 px-4">1</td>
+                                <td class="py-4 px-4 font-medium">Diego López</td>
+                                <td class="py-4 px-4">520</td>
+                                <td class="py-4 px-4">1° (120 pts)</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-4">2</td>
+                                <td class="py-4 px-4 font-medium">María Sánchez</td>
+                                <td class="py-4 px-4">480</td>
+                                <td class="py-4 px-4">2° (100 pts)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4">3</td>
+                                <td class="py-4 px-4 font-medium">Pablo Martínez</td>
+                                <td class="py-4 px-4">440</td>
+                                <td class="py-4 px-4">3° (90 pts)</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-4">4</td>
+                                <td class="py-4 px-4 font-medium">Laura Castro</td>
+                                <td class="py-4 px-4">390</td>
+                                <td class="py-4 px-4">4° (80 pts)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4">5</td>
+                                <td class="py-4 px-4 font-medium">Roberto Díaz</td>
+                                <td class="py-4 px-4">350</td>
+                                <td class="py-4 px-4">5° (70 pts)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Participativa Tab Content (Hidden by default) -->
+            <div class="tab-content hidden" id="participativa-tab">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-blue-900 text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left">Posición</th>
+                                <th class="py-3 px-4 text-left">Competidor</th>
+                                <th class="py-3 px-4 text-left">Puntos</th>
+                                <th class="py-3 px-4 text-left">Última Carrera</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="py-4 px-4">1</td>
+                                <td class="py-4 px-4 font-medium">Sofía Herrera</td>
+                                <td class="py-4 px-4">360</td>
+                                <td class="py-4 px-4">1° (60 pts)</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-4">2</td>
+                                <td class="py-4 px-4 font-medium">Jorge Molina</td>
+                                <td class="py-4 px-4">330</td>
+                                <td class="py-4 px-4">2° (50 pts)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4">3</td>
+                                <td class="py-4 px-4 font-medium">Patricia Ruiz</td>
+                                <td class="py-4 px-4">300</td>
+                                <td class="py-4 px-4">3° (45 pts)</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-4">4</td>
+                                <td class="py-4 px-4 font-medium">Fernando Acosta</td>
+                                <td class="py-4 px-4">270</td>
+                                <td class="py-4 px-4">4° (40 pts)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4">5</td>
+                                <td class="py-4 px-4 font-medium">Carolina Méndez</td>
+                                <td class="py-4 px-4">240</td>
+                                <td class="py-4 px-4">5° (35 pts)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitor Profile Section -->
+    <section id="profile" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="title-font text-4xl md:text-5xl text-blue-900 mb-4">PERFIL DEL COMPETIDOR</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-gray-50 rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/3 bg-blue-900 p-8 flex flex-col items-center justify-center text-white">
+                        <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-yellow-500 mb-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3b06bd31-9bcd-4672-afab-a94d14806cfc.png" alt="Retrato de competidor de paddlesurf sonriendo con traje de neopreno y gorra" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="title-font text-2xl">Martín Pérez</h3>
+                        <p class="text-yellow-400 mb-2">#1 en Categoría Race</p>
+                        <div class="flex space-x-4 mt-4">
+                            <button class="w-8 h-8 rounded-full bg-blue-800 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                </svg>
+                            </button>
+                            <button class="w-8 h-8 rounded-full bg-blue-800 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/>
+                                </svg>
+                            </button>
+                            <button class="w-8 h-8 rounded-full bg-blue-800 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm4.441 16.892c-2.102.144-6.784.144-8.883 0-2.276-.156-2.541-1.27-2.558-4.892.017-3.629.285-4.736 2.558-4.892 2.099-.144 6.782-.144 8.883 0 2.277.156 2.541 1.27 2.559 4.892-.018 3.629-.285 4.736-2.559 4.892zm-6.441-7.234l4.917 2.338-4.917 2.346v-4.684z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-2">Información Personal</h4>
+                                <div class="space-y-2">
+                                    <p><span class="font-medium">Nacionalidad:</span> Argentina</p>
+                                    <p><span class="font-medium">Edad:</span> 28 años</p>
+                                    <p><span class="font-medium">Categoría:</span> Race Pro</p>
+                                    <p><span class="font-medium">Años en el circuito:</span> 5</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-2">Estadísticas</h4>
+                                <div class="space-y-2">
+                                    <p><span class="font-medium">Puntuación total:</span> 580 pts</p>
+                                    <p><span class="font-medium">Mejor posición:</span> 1° (3 veces)</p>
+                                    <p><span class="font-medium">Carreras completadas:</span> 12</p>
+                                    <p><span class="font-medium">Distancia total:</span> 86 km</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-bold text-gray-700 mb-2">Logros Recientes</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="bg-yellow-100 rounded-full p-2 mr-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600" viewBox="0 0 20 20" fill="currentColor">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Campeón Gran Premio de Verano 2023</p>
+                                        <p class="text-sm text-gray-600">14 de enero de 2023</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-yellow-100 rounded-full p-2 mr-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600" viewBox="0 0 20 20" fill="currentColor">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Mejor tiempo en distancia 10km - 2022</p>
+                                        <p class="text-sm text-gray-600">12 de noviembre de 2022</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-yellow-100 rounded-full p-2 mr-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600" viewBox="0 0 20 20" fill="currentColor">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">2do puesto Desafío Delta 2021</p>
+                                        <p class="text-sm text-gray-600">20 de octubre de 2021</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="title-font text-4xl md:text-5xl text-blue-900 mb-4">REGÍSTRATE AL CIRCUITO</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 bg-blue-900 p-8 flex flex-col justify-center text-white">
+                        <h3 class="title-font text-3xl mb-6">Unite a la comunidad SUP</h3>
+                        <p class="mb-6">
+                            Formá parte del circuito de paddlesurf más importante de la región. Regístrate ahora y accedé a beneficios exclusivos:
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span>Acceso a todas las carreras del circuito</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span>Kit de competencia (remera, gorra, número)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span>Descuentos en sponsors y partners</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span>Posibilidad de sumar puntos al ranking</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-yellow-500 mr-2">✓</span>
+                                <span>Seguro deportivo durante las competencias</span>
+                            </li>
+                        </ul>
+                        <div class="bg-blue-800 p-4 rounded-lg">
+                            <p class="font-medium">Costo de inscripción: $5.000 ARS / año</p>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-8">
+                        <form id="registration-form">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Nombre completo</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">Teléfono</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="category" class="block text-gray-700 font-medium mb-2">Categoría</label>
+                                <select id="category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent" required>
+                                    <option value="">Selecciona una categoría</option>
+                                    <option value="race">Race</option>
+                                    <option value="allaround">Allaround</option>
+                                    <option value="participativa">Participativa</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="birthdate" class="block text-gray-700 font-medium mb-2">Fecha de nacimiento</label>
+                                <input type="date" id="birthdate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent" required>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="flex items-start">
+                                    <input type="checkbox" class="mt-1" required>
+                                    <span class="ml-2 text-sm text-gray-600">Acepto los términos y condiciones y política de privacidad</span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                                COMPLETAR REGISTRO
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup for Next Event -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-gradient-to-r from-blue-900 to-blue-700 rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex items-center">
+                    <div class="md:w-2/3 p-8 md:p-12 text-white">
+                        <h2 class="title-font text-3xl md:text-4xl mb-4">INSCRIPCIÓN A PRÓXIMO EVENTO</h2>
+                        <p class="mb-6">No te pierdas el Gran Premio de Buenos Aires. Últimos días para inscribirte con descuento!</p>
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <div class="bg-blue-800 px-4 py-2 rounded-lg">
+                                <p class="font-medium">15 de Octubre 2023</p>
+                            </div>
+                            <div class="bg-blue-800 px-4 py-2 rounded-lg">
+                                <p class="font-medium">Puerto Madero, CABA</p>
+                            </div>
+                            <div class="bg-blue-800 px-4 py-2 rounded-lg">
+                                <p class="font-medium">5km / 10km</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                            <a href="#" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-6 rounded-lg text-center transition duration-300">
+                                INSCRÍBETE AHORA
+                            </a>
+                            <a href="#" class="bg-transparent hover:bg-blue-800 text-white font-bold py-3 px-6 border-2 border-white rounded-lg text-center transition duration-300">
+                                MÁS INFORMACIÓN
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/3">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5d9b8e35-9eef-40d2-8fa1-23ba92dd7dd0.png" alt="Vista aérea de Puerto Madero con competidores de paddlesurf en el agua durante una carrera" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fc5269ea-ff6a-476d-9c57-31b1c09bb5a8.png" alt="Logo blanco COPA SUP RÍO DE LA PLATA sobre fondo azul marino" class="h-8">
+                        <span class="ml-2 text-xl title-font">RÍO DE LA PLATA</span>
+                    </div>
+                    <p class="max-w-xs">
+                        El circuito de paddlesurf más importante de la región. Competición, comunidad y diversión sobre el agua.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="title-font text-lg mb-4">NAVEGACIÓN</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#about" class="hover:text-yellow-400">Sobre la Copa</a></li>
+                            <li><a href="#calendar" class="hover:text-yellow-400">Calendario</a></li>
+                            <li><a href="#categories" class="hover:text-yellow-400">Categorías</a></li>
+                            <li><a href="#profile" class="hover:text-yellow-400">Perfil</a></li>
+                            <li><a href="#register" class="hover:text-yellow-400">Registro</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="title-font text-lg mb-4">CONTACTO</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                <span>info@copasuprioplata.com</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                                <span>+54 11 1234-5678</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Puerto Madero, Buenos Aires</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="title-font text-lg mb-4">SÍGUENOS</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-yellow-500 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-yellow-500 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-yellow-500 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-yellow-500 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-blue-800 mt-8 pt-6 text-center text-sm">
+                    <p>© 2023 COPA SUP RÍO DE LA PLATA. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Tab Switching for Categories
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                tabButtons.forEach(btn => btn.classList.remove('tab-active'));
+                // Add active class to clicked button
+                this.classList.add('tab-active');
+                
+                // Hide all tab contents
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // Show the selected tab content
+                const tabId = this.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.remove('hidden');
+            });
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const nextRace = new Date('October 15, 2023 09:00:00');
+            const diff = nextRace - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Form Submission
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Gracias por registrarte al circuito COPA SUP RÍO DE LA PLATA. Te contactaremos a la brevedad con más información.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+
